@@ -9,6 +9,8 @@ import React from "react";
 import Link from 'next/link';
 
 export function SideNav({ children }: { children: React.ReactNode }) {
+
+    // top sidenav items
     const top_sidenav_items: NavItem[] = [
         { label: "Home", href: "/", Logo: FaHome },
         { label: "Incidents", href: "/incidents", Logo: MdOutlineReportProblem },
@@ -16,6 +18,7 @@ export function SideNav({ children }: { children: React.ReactNode }) {
         { label: "Reporting", href: "/reporting", Logo: TbMessageReport },
     ];
 
+    // bottom sidenav items
     const bottom_sidenav_items: NavItem[] = [
         { label: "Account Settings", href: "/settings", Logo: IoSettingsOutline },
         { label: "Logout", href: "/logout", Logo: FiLogOut },
@@ -26,16 +29,22 @@ export function SideNav({ children }: { children: React.ReactNode }) {
             <div className="flex items-center w-72 h-screen p-4">
                 <div className="flex flex-col items-center justify-between bg-black h-full p-6 w-full rounded-2xl">
                     <div className="flex flex-col items-center justify-start space-y-2 w-full">
-                        <h1 className="text-white text-2xl font-extrabold py-2">SemaFacts</h1>
+                        
+                        {/* logo */}
+                        <h1 className="text-white text-2xl font-extrabold py-2 px-2 self-start">SemaFacts</h1>
+
+                        {/* top header items */}
                         {top_sidenav_items.map(({ label, href, Logo }) => (
                             <Link href={href} className="flex items-center bg-neutral-600 text-white rounded-3xl px-6 py-3 w-full" key={href}>
                                 <Logo size={20} className="text-white mr-2" /> {label}
                             </Link>
                         ))}
                     </div>
-                    <div className="flex flex-col items-center justify-start space-y-2 w-full">
+                    <div className="flex flex-col items-start justify-start space-y-2 w-full">
+
+                        {/* bottom sidenav items */}
                         {bottom_sidenav_items.map(({ label, href, Logo }) => (
-                            <Link href={href} className="flex items-center text-white w-full px-6 py-3" key={href}>
+                            <Link href={href} className="flex items-center text-white w-full px-4 py-2" key={href}>
                                 <Logo size={20} className="text-white mr-2" /> {label}
                             </Link>
                         ))}
