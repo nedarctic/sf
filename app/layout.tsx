@@ -18,7 +18,7 @@ export default function RootLayout({
       <body
         className={`${dm_sans.className} antialiased`}
       >
-        <SideNav children={children}/>        
+        <SideNav children={children}/>
       </body>
     </html>
   );

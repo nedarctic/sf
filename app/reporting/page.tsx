@@ -2,8 +2,8 @@ import { FaHome } from "react-icons/fa";
 
 export default function ReportingPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-start justify-start p-10 bg-white dark:bg-black sm:items-start">
+    <div className="flex min-h-screen items-center justify-center bg-white font-sans dark:bg-black">
+      <main className="flex min-h-screen w-full flex-col items-start justify-start p-10 bg-white dark:bg-black sm:items-start">
         
         {/* page title */}
         <p className="text-4xl font-extrabold">Reporting</p>

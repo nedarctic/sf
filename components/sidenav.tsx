@@ -10,6 +10,7 @@ import { NavItem } from "@/lib/types";
 import React from "react";
 import Link from 'next/link';
 import { usePathname } from "next/navigation";
+import { Footer } from "@/components/footer";
 
 // top sidenav items
 const top_sidenav_items: NavItem[] = [
@@ -30,8 +31,8 @@ export function SideNav({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
 
     return (
-        <div className="flex h-screen w-full">
-            <div className="flex items-center w-72 h-screen p-4">
+        <div className="flex h-screen w-full overflow-hidden">
+            <div className="flex items-center w-3/12 h-screen p-4">
                 <div className="flex flex-col items-center justify-between bg-black h-full p-6 w-full rounded-2xl">
                     <div className="flex flex-col items-center justify-start space-y-2 w-full">
 
@@ -58,8 +59,9 @@ export function SideNav({ children }: { children: React.ReactNode }) {
                     </div>
                 </div>
             </div>
-            <div className="flex flex-1 h-screen">
+            <div className="flex-1 w-full overflow-y-auto">
                 {children}
+                <Footer />
             </div>
         </div>
     );
