@@ -11,8 +11,7 @@ export default function Home() {
         {/* breadcrumb */}
         <div className="flex items-center py-4">
           <FaHome size={20} className="text-gray-400 mr-2" /><p className="text-gray-400 text-xl"> / Home</p>
-        </div>
-        
+        </div>        
       </main>
     </div>
   );

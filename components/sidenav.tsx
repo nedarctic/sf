@@ -1,3 +1,5 @@
+'use client'
+
 import { FaHome } from "react-icons/fa";
 import { MdOutlineReportProblem } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
@@ -7,38 +9,43 @@ import { FiLogOut } from "react-icons/fi";
 import { NavItem } from "@/lib/types";
 import React from "react";
 import Link from 'next/link';
+import { usePathname } from "next/navigation";
+
+// top sidenav items
+const top_sidenav_items: NavItem[] = [
+    { label: "Home", href: "/", Logo: FaHome },
+    { label: "Incidents", href: "/incidents", Logo: MdOutlineReportProblem },
+    { label: "Team", href: "/team", Logo: MdGroups },
+    { label: "Reporting", href: "/reporting", Logo: TbMessageReport },
+];
+
+// bottom sidenav items
+const bottom_sidenav_items: NavItem[] = [
+    { label: "Account Settings", href: "/settings", Logo: IoSettingsOutline },
+    { label: "Logout", href: "/logout", Logo: FiLogOut },
+];
 
 export function SideNav({ children }: { children: React.ReactNode }) {
 
-    // top sidenav items
-    const top_sidenav_items: NavItem[] = [
-        { label: "Home", href: "/", Logo: FaHome },
-        { label: "Incidents", href: "/incidents", Logo: MdOutlineReportProblem },
-        { label: "Team", href: "/team", Logo: MdGroups },
-        { label: "Reporting", href: "/reporting", Logo: TbMessageReport },
-    ];
-
-    // bottom sidenav items
-    const bottom_sidenav_items: NavItem[] = [
-        { label: "Account Settings", href: "/settings", Logo: IoSettingsOutline },
-        { label: "Logout", href: "/logout", Logo: FiLogOut },
-    ];
+    const pathname = usePathname();
 
     return (
         <div className="flex h-screen w-full">
             <div className="flex items-center w-72 h-screen p-4">
                 <div className="flex flex-col items-center justify-between bg-black h-full p-6 w-full rounded-2xl">
                     <div className="flex flex-col items-center justify-start space-y-2 w-full">
-                        
+
                         {/* logo */}
                         <h1 className="text-white text-2xl font-extrabold py-2 px-2 self-start">SemaFacts</h1>
 
                         {/* top header items */}
-                        {top_sidenav_items.map(({ label, href, Logo }) => (
-                            <Link href={href} className="flex items-center bg-neutral-600 text-white rounded-3xl px-6 py-3 w-full" key={href}>
-                                <Logo size={20} className="text-white mr-2" /> {label}
-                            </Link>
-                        ))}
+                        {top_sidenav_items.map(({ label, href, Logo }) => {
+                            const isActive = pathname === href;
+
+                            return (<Link href={href} className={`flex items-center ${isActive ? `bg-white text-black` : `bg-neutral-600 text-white`}  rounded-3xl px-6 py-3 w-full`} key={href}>
+                                <Logo size={20} className={`${isActive ? `text-black` : `text-white`}  mr-2`} /> {label}
+                            </Link>);
+                        })}
                     </div>
                     <div className="flex flex-col items-start justify-start space-y-2 w-full">
 
