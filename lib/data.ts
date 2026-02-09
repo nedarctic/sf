@@ -90,7 +90,7 @@ export const incidents: Incident[] = [
         "deadline_at": "2026-01-15T23:59:59Z",
         "created_at": "2025-12-16T14:10:00Z",
         "updated_at": "2026-01-10T16:30:00Z",
-        "closed_at": null
+        "closed_at": "2026-01-15T23:59:59Z",
     }
 ];
 
