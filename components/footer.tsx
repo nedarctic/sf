@@ -11,7 +11,7 @@ export function Footer() {
                     <p className="text-white text-xl font-bold pb-2">SemaFacts</p>
 
                     {/* description */}
-                    <p className="text-white text-md font-medium pb-2">Whistleblowing management platform</p>
+                    <p className="text-white text-md font-medium pb-4">Whistleblowing management platform</p>
 
                     {/* social icons */}
                     <div className="flex items-center justify-start space-x-2">
@@ -28,9 +28,9 @@ export function Footer() {
                             <FaYoutube size={18} className="text-black" />
                         </div>
                     </div>
-
-
                 </div>
+
+                {/* extra links */}
                 <div className="flex flex-col w-1/3 h-full bg-black items-start justify-start overflow-hidden p-6">
                     <h1 className="text-white font-bold text-xl pb-2">Extra Links</h1>
                     <Link href={"/"} className="text-white font-medium text-md pb-2" >Home</Link>
@@ -39,6 +39,8 @@ export function Footer() {
                     <Link href={"https://semafacts.com/contact-us/"} className="text-white font-medium text-md pb-2" >Contact Us</Link>
                     <Link href="https://semafacts.com/privacy-policy/" className="text-white font-medium text-md pb-2" >Privacy Policy</Link>
                 </div>
+
+                {/* contact */}
                 <div className="flex flex-col w-1/3 h-full bg-black items-start justify-start overflow-hidden p-6">
                     <h1 className="text-white font-bold text-xl pb-2">Contact</h1>
                     <p className="text-white text-md font-normal pb-2">6th Floor Ally's Centre, 5 Muthithi Road, Westlands, Nairobi, Kenya</p>
