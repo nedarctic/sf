@@ -20,12 +20,12 @@ export function StatusChart({ data }: { data: Record<string, number> }) {
     }));
 
     return (
-        <ResponsiveContainer width="80%" height={300} style={{ marginTop: "20px" }}>
+        <ResponsiveContainer width="65%" height={300} style={{ marginTop: "20px" }}>
             <BarChart data={chart_data} margin={{ top: 20, right: 30, bottom: 20, left: 0 }}>
                 <XAxis dataKey="status" />
                 <YAxis allowDecimals={false} />
                 <Tooltip animationEasing="ease-in-out" />
-                <Legend />
+                <Legend align="center" />
 
                 {/* Use the fill field in the data */}
                 <Bar dataKey="value" name="Incidents" />

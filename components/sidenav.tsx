@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { FaHome } from "react-icons/fa";
 import { MdOutlineReportProblem } from "react-icons/md";
@@ -39,16 +39,18 @@ export function SideNav() {
                 {top_sidenav_items.map(({ label, href, Logo }) => {
                     const isActive = pathname === href;
 
-                    return (<Link href={href} className={`flex items-center ${isActive ? `bg-white text-black` : `bg-neutral-600 text-white`}  rounded-3xl px-6 py-3 w-full`} key={href}>
-                        <Logo size={20} className={`${isActive ? `text-black` : `text-white`}  mr-2`} /> {label}
-                    </Link>);
+                    return (
+                        <Link href={href} className={`flex items-center ${isActive ? `bg-white text-black` : `bg-neutral-600 text-white`} hover:bg-white hover:text-black rounded-3xl px-6 py-3 w-full`} key={href}>
+                            <Logo size={20} className={`hover:text-black hover:bg-white mr-2`} /> {label}
+                        </Link>
+                    );
                 })}
             </div>
             <div className="flex flex-col items-start justify-start space-y-2 w-full">
 
                 {/* bottom sidenav items */}
                 {bottom_sidenav_items.map(({ label, href, Logo }) => (
-                    <Link href={href} className="flex items-center text-white w-full px-4 py-2" key={href}>
+                    <Link href={href} className="flex items-center text-white w-full px-4 py-2 hover:text-yellow-400" key={href}>
                         <Logo size={20} className="text-white mr-2" /> {label}
                     </Link>
                 ))}

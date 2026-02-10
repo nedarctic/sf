@@ -32,7 +32,7 @@ export type Incident = {
     assigned_handler_user_id: number | null;
 
     // SLA 
-    deadline_at: string;
+    deadline_at: string | null;
     created_at: string;
     updated_at: string;
     closed_at: string | null;
@@ -100,3 +100,25 @@ export interface ReportingPageConfig {
     policy_url: string;
     updated_at: string;
 }
+
+export type TrendPoint = {
+  period: string;
+  created: number;
+  closed: number;
+};
+
+export type IncidentsPerCategory = {
+    category: string;
+    total_category_incidents: number;
+    total_category_closed_incidents: number;
+}
+
+export type HandlerTeamStats = {
+  handler_id: number;
+  name: string;
+  email: string;
+  total_assigned_incidents: number;
+  total_open_incidents: number;
+  total_overdue_incidents: number;
+  avg_resolution_time_days: number | null;
+};
