@@ -6,7 +6,7 @@ export type NavItem = {
     Logo: IconType;
 }
 
-export type IncidentStatus = "New" | "In review" | "Investigation" | "Resolved" | "Closed" ;
+export type IncidentStatus = "New" | "In Review" | "Investigation" | "Resolved" | "Closed" ;
 export type ReporterType = "anonymous" | "confidential";
 
 export type Incident = {

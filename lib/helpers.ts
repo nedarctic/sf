@@ -76,3 +76,17 @@ export function getSLACompliance (): number {
     // return percentage of SLA compliance
     return Math.round((within_SLA / closed.length) * 100);
 }
+
+// get chart data
+export function getChartData () {
+    return incidents.reduce((acc, incident) => {
+        acc[incident.status]++;
+        return acc;
+    }, {
+        New: 0,
+        "In Review": 0,
+        Investigation: 0,
+        Resolved: 0,
+        Closed: 0,
+    } as Record<string, number>);
+}
